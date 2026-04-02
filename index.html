@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APK Downloader</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .search-container { margin: 20px; }
+        .apk-list { margin-top: 20px; }
+        .apk-item { border: 1px solid #ccc; margin: 5px 0; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>APK Downloader</h1>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search APKs..." />
+        <button onclick="filterAPKs()">Search</button>
+    </div>
+    <div class="apk-list" id="apkList">
+        <div class="apk-item">APK 1: Example APK</div>
+        <div class="apk-item">APK 2: Another APK</div>
+        <div class="apk-item">APK 3: Cool APK</div>
+        <div class="apk-item">APK 4: Awesome APK</div>
+    </div>
+    <script>
+        function filterAPKs() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const apkItems = document.querySelectorAll('.apk-item');
+            apkItems.forEach(item => {
+                if (item.textContent.toLowerCase().includes(input)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
